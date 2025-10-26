@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Produk Hoodie Boxy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #77776f;
+      margin: 80px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .image-section {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-section img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+
+    .image-section img.active {
+      left: 0;
+      opacity: 1;
+    }
+
+    .color-buttons {
+      margin-top: 430px;
+      position: relative;
+    }
+
+    .color-buttons button {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      cursor: pointer;
+      margin: 0 4px;
+    }
+
+    .color-buttons button.active {
+      border: 3px solid #007bff;
+    }
+
+    .info-section {
+      flex: 1;
+    }
+
+    .info-section h2 {
+      margin: 0;
+    }
+
+    .price {
+      color: #007bff;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .size-buttons button {
+      padding: 6px 12px;
+      border: 1px solid #aaa;
+      margin-right: 5px;
+      background: #f0f0f0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .buy-buttons button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .buy-buttons button:hover {
+      background-color: #0056b3;
+    }
+
+    .desc {
+      margin-top: 15px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Gambar Hoodie -->
+    <div class="image-section">
+      <img src="img/putih.jpg" class="active" id="imgWhite" alt="Hoodie Putih">
+      <img src="img/abu.jpg" id="imgGray" alt="Hoodie Abu">
+      <img src="img/biru.jpg" id="imgBlue" alt="Hoodie Biru">
+      <img src="img/hitam.jpg" id="imgBlack" alt="Hoodie Hitam">
+      <div class="color-buttons">
+        <button style="background-color: white;" onclick="changeImage('imgWhite', this)" class="active"></button>
+        <button style="background-color: gray;" onclick="changeImage('imgGray', this)"></button>
+        <button style="background-color: rgb(0, 102, 255);" onclick="changeImage('imgBlue', this)"></button>
+        <button style="background-color: rgb(13, 13, 13);" onclick="changeImage('imgBlack', this)"></button>
+      </div>
+    </div>
+
+    <!-- Info Produk -->
+    <div class="info-section">
+      <p><a href="#">Home</a> › <a href="#">Fashion Pria</a> › Hoodie Boxy</p>
+      <h2>Hoodie Boxy</h2>
+      <p class="price">Rp 249.999</p>
+      <p>⭐ 999 ulasan</p>
+
+      <h4>Ukuran:</h4>
+      <div class="size-buttons">
+        <button>M</button>
+        <button>L</button>
+        <button>XL</button>
+        <button>XXL</button>
+      </div>
+
+      <div class="buy-buttons">
+        <button>Tambah ke Keranjang</button>
+        <button style="background-color: #28a745;">Beli Sekarang</button>
+      </div>
+
+      <div class="desc">
+        <h4>Deskripsi Produk</h4>
+        <p>
+          Hoodie Boxy adalah pilihan sempurna untuk gaya santai dan kenyamanan sehari-hari.
+          Terbuat dari bahan katun berkualitas tinggi, hoodie ini menawarkan kehangatan dan
+          kelembutan luar biasa. Desain Boxy memberikan tampilan yang trendi dan modern,
+          cocok untuk berbagai kesempatan. Ideal dipadukan dengan jeans atau jogger.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function changeImage(imageId, el) {
+      // Hilangkan semua gambar
+      document.querySelectorAll('.image-section img').forEach(img => img.classList.remove('active'));
+      // Aktifkan gambar baru
+      document.getElementById(imageId).classList.add('active');
+
+      // Update tombol warna aktif
+      document.querySelectorAll('.color-buttons button').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
