@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pemesanan Barang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f5f5f5;
+    }
+
+    .container {
+      width: 850px;
+      background-color: #fff;
+      margin: 0 auto;
+      padding: 30px 40px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      border-radius: 10px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    nav {
+      background-color: #ddd;
+      padding: 8px;
+      text-align: center;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: black;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .form-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .upload-box {
+      flex: 1;
+      text-align: center;
+    }
+
+    .upload-box img {
+      width: 100%;
+      max-width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border: 2px dashed #aaa;
+      border-radius: 6px;
+    }
+
+    .upload-box input[type="file"] {
+      margin-top: 10px;
+    }
+
+    form {
+      flex: 2;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .checkbox-group {
+      margin-top: 10px;
+    }
+
+    .checkbox-group label {
+      font-weight: normal;
+      display: block;
+    }
+
+    .generate-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .generate-btn:hover {
+      background-color: #45a049;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 95%;
+        padding: 20px;
+      }
+      .form-wrapper {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2>Form Pemesanan Barang</h2>
+    </header>
+
+    <nav>
+      <a href="#">Home</a> |
+      <a href="#">Generate Link</a> |
+      <a href="#">Transaction History</a> |
+      <a href="#">Policy</a> |
+      <a href="#">Logout</a>
+    </nav>
+
+    <div class="form-wrapper">
+      <div class="upload-box">
+        <img src="img/lenovothinkpad.jpg">
+        <br>
+      </div>
+
+      <!-- Form kirim ke PHP -->
+      <form action="output.php" method="POST" enctype="multipart/form-data">
+        <label>Title Here :</label>
+        <input type="text" id="title" name="title" placeholder="lenovothinkpad" required>
+
+        <label>Description :</label>
+        <textarea id="description" name="description" placeholder="Lenovo ThinkPad E480 Intel® Core™ i5 i3-8130U Laptop 35,6 cm (14) Full HD 4 GB DDR4-SDRAM 1 TB HDD Wi-Fi 5 (802.11ac) Windows 11 Pro Black" required></textarea>
+
+        <label>Account Number :</label>
+        <input type="text" id="accountNumber" name="accountNumber" placeholder="123-456-789-0" required>
+
+        <label>Bank :</label>
+        <select id="bank" name="bank" required>
+          <option value="">-- Pilih Bank --</option>
+          <option>HSBC</option>
+          <option>BCA</option>
+          <option>Mandiri</option>
+          <option>BRI</option>
+        </select>
+
+        <label>Account Holder :</label>
+        <input type="text" id="accountHolder" name="accountHolder" placeholder="Name Here" required>
+
+        <label>Transaction :</label>
+        <select id="transaction" name="transaction" required>
+          <option value="">-- Pilih Jumlah --</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+        </select>
+        <small>*If the transaction is for 3 persons, choose 3 from the drop-down list</small>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="sendPhone"> Send to Mobile Phone</label>
+          <label><input type="checkbox" id="sendEmail"> Send to Email</label>
+        </div>
+
+        <label>Send to Mobile Phone :</label>
+        <input type="text" id="mobile" name="mobile" placeholder="123456789, 1234567891">
+
+        <label>Send to Email :</label>
+        <input type="text" id="email" name="email" placeholder="example@mail.com">
+
+        <button type="submit" class="generate-btn">Beli Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Preview gambar otomatis
+    const inputImage = document.getElementById('productImage');
+    const previewImage = document.getElementById('preview');
+
+    inputImage.addEventListener('change', function(){
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImage.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+</body>
+</html>
