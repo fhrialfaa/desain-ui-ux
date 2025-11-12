@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Seminar Tugas Akhir - SISTA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            text-align: center;
+        }
+        h2 {
+            text-align: center;
+        }
+        nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: black;
+            margin: 0 5px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .info {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .form-container {
+            border: 2px solid black;
+            padding: 20px;
+            width: 500px;
+            margin: 0 auto;
+        }
+        label {
+            display: inline-block;
+            width: 100px;
+        }
+        input[type="text"], select {
+            width: 250px;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+        input[type="radio"] {
+            margin-left: 5px;
+        }
+        .btn {
+            margin-top: 10px;
+            padding: 6px 15px;
+            cursor: pointer;
+        }
+        .style.radio-group input {
+        margin-left: 10px;
+        }
+</style>
+
+    </style>
+</head>
+<body>
+
+    <h2>Sistem Informasi Seminar Tugas Akhir - SISTA</h2>
+    <nav>
+        <a href="#">Home</a> &gt;
+        <a href="#">Jadwal</a> &gt;
+        <a href="#">Detail Jadwal</a> &gt;
+        <a href="#">Daftar Peserta</a>
+    </nav>
+
+    <div class="info">
+        <p><strong>Mahasiswa Seminar :</strong> Diego Armando (0102002)</p>
+        <p><strong>Judul :</strong> Rancang Bangun Aplikasi Seminar Tugas Akhir Berbasis Web Menggunakan MVC Framework</p>
+        <p><strong>Waktu :</strong> Senin, 4 Januari 2021, 10:00</p>
+    </div>
+
+    <div class="form-container">
+        <h3>Form Peserta Seminar</h3>
+        <form action="#" method="post">
+            <label for="nim">NIM :</label>
+            <input type="text" id="nim" name="nim"><br>
+
+            <label for="nama">Nama :</label>
+            <input type="text" id="nama" name="nama"><br>
+
+            <label for="prodi">Prodi :</label>
+            <select id="prodi" name="prodi">
+                <option value="SI">Sistem Informasi</option>
+                <option value="TI">Teknik Informatika</option>
+                <option value="BD">Bisnis Digital</option>
+            </select><br>
+            <label>Program :</label>
+    <div style="display: inline;">
+        <input type="radio" name="program" value="D3"> D3
+        <input type="radio" name="program" value="S1"> S1 Reguler
+        <input type="radio" name="program" value="S1FT"> S1 Fast Track
+        <input type="radio" name="program" value="S2"> S2
+    </div>
+    <br>
+            <button type="submit" class="btn">Daftar</button>
+        </form>
+    </div>
+</body>
